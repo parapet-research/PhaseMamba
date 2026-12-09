@@ -1,5 +1,22 @@
 {%- assign t = site.project.teaser -%}
-{%- if t and t.src and t.src != "" -%}
+{%- if t.video and t.video.src and t.video.src != "" -%}
+<section class="teaser" aria-label="PhaseMamba animation">
+  <div class="wrap">
+    <figure class="teaser__motion">
+      <video class="teaser__video" data-teaser-video controls muted loop playsinline preload="none"
+        width="1280" height="720" poster="{{ t.video.poster | relative_url }}"
+        aria-label="How PhaseMamba learns from clips and recognizes phases online">
+        <source src="{{ t.video.src | relative_url }}" type="video/mp4">
+        <a href="{{ t.video.src | relative_url }}">Download the PhaseMamba video</a>
+      </video>
+      <div class="teaser__controls" data-teaser-controls hidden>
+        <button type="button" data-teaser-toggle>Play</button>
+        <button type="button" data-teaser-fullscreen>Full screen</button>
+      </div>
+    </figure>
+  </div>
+</section>
+{%- elsif t and t.src and t.src != "" -%}
 <section class="teaser">
   <div class="wrap">
     {%- include figure.html src=t.src alt=t.alt caption=t.caption width="wide" plain=t.plain -%}

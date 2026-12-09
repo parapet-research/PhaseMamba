@@ -27,6 +27,68 @@
     });
   }
 
+  /* ----------------------------------------------------- teaser video -- */
+  var teaserVideo = document.querySelector('[data-teaser-video]');
+  if (teaserVideo) {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var teaserControls = document.querySelector('[data-teaser-controls]');
+    var teaserToggle = teaserControls.querySelector('[data-teaser-toggle]');
+    var teaserFullscreen = teaserControls.querySelector('[data-teaser-fullscreen]');
+
+    function playTeaser() {
+      teaserVideo.play().catch(function () {});
+    }
+
+    function startTeaser() {
+      if (!reducedMotion.matches) playTeaser();
+    }
+
+    function toggleTeaser() {
+      if (teaserVideo.paused) playTeaser();
+      else teaserVideo.pause();
+    }
+
+    teaserVideo.controls = false;
+    teaserControls.hidden = false;
+    teaserToggle.addEventListener('click', toggleTeaser);
+    teaserVideo.addEventListener('click', function () {
+      if (!teaserVideo.controls) toggleTeaser();
+    });
+    teaserVideo.addEventListener('play', function () { teaserToggle.textContent = 'Pause'; });
+    teaserVideo.addEventListener('pause', function () { teaserToggle.textContent = 'Play'; });
+
+    if (document.fullscreenEnabled && teaserVideo.requestFullscreen) {
+      teaserFullscreen.addEventListener('click', function () {
+        teaserVideo.controls = true;
+        teaserVideo.requestFullscreen().catch(function () { teaserVideo.controls = false; });
+      });
+      document.addEventListener('fullscreenchange', function () {
+        teaserVideo.controls = document.fullscreenElement === teaserVideo;
+      });
+    } else if (teaserVideo.webkitEnterFullscreen) {
+      teaserFullscreen.addEventListener('click', function () { teaserVideo.webkitEnterFullscreen(); });
+    } else {
+      teaserFullscreen.hidden = true;
+    }
+
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+      var teaserObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.intersectionRatio >= 0.25; })) {
+          teaserObserver.disconnect();
+          startTeaser();
+        }
+      }, { threshold: 0.25 });
+      teaserObserver.observe(teaserVideo);
+      teaserVideo.addEventListener('play', function () { teaserObserver.disconnect(); }, { once: true });
+    } else {
+      startTeaser();
+    }
+
+    reducedMotion.addEventListener('change', function (event) {
+      if (event.matches) teaserVideo.pause();
+    });
+  }
+
   /* ------------------------------------------- topbar state + progress -- */
   var topbar = document.getElementById('topbar');
   var progress = document.getElementById('progress');

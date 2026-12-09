@@ -568,6 +568,38 @@ hr {
   text-align: center;
 }
 
+.teaser__motion {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.teaser__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0b1018;
+}
+.teaser__controls:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.teaser__controls button {
+  min-height: 2.75rem;
+  padding: .4rem .75rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.teaser__controls button:hover { background: var(--surface); }
+
 /* ---------------------------------------------------------------- PROSE -- */
 /* A full-bleed grid. Text sits in a readable column that shares its LEFT EDGE
    with the hero and every other element on the page — the single alignment
@@ -598,6 +630,14 @@ hr {
   scroll-margin-top: calc(var(--topbar-h) + 24px);
 }
 .prose > h2:first-child { margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+
+.prose > .abstract {
+  grid-column: page;
+  width: min(100%, var(--measure));
+  justify-self: center;
+}
+.prose .abstract h2 { margin: .75rem 0 .875rem; }
+.abstract .stats { margin-block: 1.75rem 0; }
 
 /* ---------------------------------------------------- HANGING HEADINGS -- */
 /* On wide screens the body becomes two columns: section headings hang in a
@@ -966,6 +1006,7 @@ hr {
   font-size: .8125rem;
   color: var(--ink-3);
 }
+.footer__note p { margin: 0; }
 
 /* ------------------------------------------------------------- LIGHTBOX -- */
 .lightbox {

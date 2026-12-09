@@ -11,6 +11,9 @@
       </nav>
       {%- endif %}
     </div>
+    {%- if p.footer.footage_credit %}
+    <div class="footer__note">{{ p.footer.footage_credit | markdownify }}</div>
+    {%- endif %}
     {%- if p.footer.template_credit %}
     <p class="footer__note">
       Built with the <a href="https://github.com/ridmajayasundara/research-project-page" target="_blank" rel="noopener">research project page template</a>.
